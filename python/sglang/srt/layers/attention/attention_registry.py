@@ -106,6 +106,11 @@ def create_torch_native_backend(runner):
 
     return TorchNativeAttnBackend(runner)
 
+@register_attention_backend("triton_dma")
+def create_triton_dma_backend(runner):
+    from sglang.srt.layers.attention.triton_dma_backend import TritonDMAAttnBackend
+
+    return TritonDMAAttnBackend(runner)
 
 @register_attention_backend("flex_attention")
 def create_flex_attention_backend(runner):

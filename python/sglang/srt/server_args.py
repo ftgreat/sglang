@@ -109,6 +109,7 @@ ATTENTION_BACKEND_CHOICES = [
     # Common
     "triton",
     "torch_native",
+    "triton_dma",
     "flex_attention",
     "nsa",
     # NVIDIA specific
@@ -1216,6 +1217,12 @@ class ServerArgs:
 
         # Torch native and flex attention backends
         if self.attention_backend == "torch_native":
+            logger.warning(
+                "Cuda graph is disabled because of using torch native attention backend"
+            )
+            self.disable_cuda_graph = True
+
+        if self.attention_backend == "triton_dma":
             logger.warning(
                 "Cuda graph is disabled because of using torch native attention backend"
             )
